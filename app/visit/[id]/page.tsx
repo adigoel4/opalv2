@@ -86,7 +86,7 @@ export default function VisitPage() {
             </TabsList>
 
             <TabsContent value="notes" className="space-y-6">
-              <div className="bg-card backdrop-blur-md rounded-lg border p-6 shadow-lg">
+              <div className="bg-background border p-6">
                 <div className="mb-6">
                   <h3 className="text-lg font-semibold mb-2 text-primary">Clinical Notes</h3>
                   <p className="text-sm text-muted-foreground">
@@ -101,7 +101,7 @@ export default function VisitPage() {
             </TabsContent>
 
             <TabsContent value="transcript" className="space-y-6">
-              <div className="bg-card backdrop-blur-md rounded-lg border p-6 shadow-lg">
+              <div className="bg-background border p-6">
                 {/* Summary Section */}
                 <Collapsible open={summaryOpen} onOpenChange={setSummaryOpen}>
                   <CollapsibleTrigger asChild>
@@ -118,7 +118,7 @@ export default function VisitPage() {
                     </Button>
                   </CollapsibleTrigger>
                   <CollapsibleContent className="mt-4">
-                    <div className="bg-accent rounded-2xl p-4 border-l-4 border-primary shadow-sm">
+                    <div className="bg-accent p-4 border-l-4 border-primary">
                       <p className="text-sm leading-relaxed">
                         {visit.transcript.summary}
                       </p>
@@ -135,8 +135,8 @@ export default function VisitPage() {
                         <div className="w-20 shrink-0">
                           <span className={`text-xs font-medium px-2 py-1 rounded-full ${
                             line.speaker === 'Dentist' 
-                              ? 'bg-primary text-primary-foreground'
-                              : 'bg-secondary text-secondary-foreground'
+                              ? 'bg-green-100 text-green-800'
+                              : 'bg-purple-100 text-purple-800'
                           }`}>
                             {line.speaker}
                           </span>

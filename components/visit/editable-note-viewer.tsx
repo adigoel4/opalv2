@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
+import { ExpandableText } from "./expandable-text"
 
 interface Section {
   id: string
@@ -160,7 +161,9 @@ export function EditableNoteViewer({ sections, className, onSectionUpdate }: Edi
           {section.content.map((item, index) => (
             <li key={index} className="flex">
               <span className="text-primary/60 mr-3 text-sm">•</span>
-              <span className="flex-1 text-sm leading-relaxed">{item}</span>
+              <span className="flex-1 text-sm leading-relaxed">
+                <ExpandableText content={item} />
+              </span>
             </li>
           ))}
         </ul>
@@ -169,15 +172,17 @@ export function EditableNoteViewer({ sections, className, onSectionUpdate }: Edi
 
     if (section.type === "objective") {
       return (
-        <div className="bg-card backdrop-blur-md rounded-lg p-4 border shadow-lg">
-          <p className="text-sm leading-relaxed whitespace-pre-wrap">{section.content}</p>
+        <div className="bg-background p-4 border">
+          <p className="text-sm leading-relaxed whitespace-pre-wrap">
+            <ExpandableText content={section.content as string} />
+          </p>
         </div>
       )
     }
 
     return (
       <p className="text-sm leading-relaxed text-foreground/90 whitespace-pre-wrap">
-        {section.content}
+        <ExpandableText content={section.content as string} />
       </p>
     )
   }

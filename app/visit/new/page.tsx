@@ -46,7 +46,7 @@ export default function NewVisitPage() {
               </div>
 
               {isRecording && (
-                <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
+                <div className="bg-destructive/10 border border-destructive/20 p-4">
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <div className="h-3 w-3 bg-destructive rounded-full animate-pulse"></div>
@@ -59,7 +59,7 @@ export default function NewVisitPage() {
                 </div>
               )}
 
-              <div className="bg-muted rounded-lg p-6 min-h-[300px] flex items-center justify-center">
+              <div className="bg-muted p-6 min-h-[300px] flex items-center justify-center border">
                 <p className="text-muted-foreground text-center">
                   {isRecording 
                     ? "Conversation transcript will appear here..."

@@ -45,7 +45,7 @@ export function NoteViewer({ sections, className }: NoteViewerProps) {
 
     if (section.type === "objective") {
       return (
-        <div className="bg-muted rounded-lg p-4 border-l-4 border-primary">
+        <div className="bg-muted p-4 border-l-4 border-primary">
           <p className="text-sm leading-relaxed">{section.content}</p>
         </div>
       )

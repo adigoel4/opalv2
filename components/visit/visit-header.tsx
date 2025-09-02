@@ -54,11 +54,12 @@ const existingPatients = [
 const templates = [
   { id: "new", name: "New Patient", icon: "📋", category: "patient" },
   { id: "existing", name: "Existing Patient", icon: "👤", category: "patient" },
+  { id: "crown-prep", name: "Crown Preparation", icon: "👑", category: "procedure" },
+  { id: "crown-fit", name: "Crown Fit", icon: "✨", category: "procedure" },
   { id: "filling", name: "Filling", icon: "🦷", category: "procedure" },
-  { id: "crown", name: "Crown", icon: "👑", category: "procedure" },
   { id: "extraction", name: "Extraction", icon: "🔧", category: "procedure" },
   { id: "root-canal", name: "Root Canal", icon: "💉", category: "procedure" },
-  { id: "cleaning", name: "Cleaning", icon: "✨", category: "procedure" },
+  { id: "cleaning", name: "Cleaning", icon: "🧽", category: "procedure" },
   { id: "exam", name: "Exam & X-rays", icon: "🔍", category: "procedure" },
   { id: "implant", name: "Implant", icon: "⚙️", category: "procedure" },
   { id: "bridge", name: "Bridge", icon: "🌉", category: "procedure" },
@@ -100,7 +101,7 @@ export function VisitHeader({
   }
 
   return (
-    <div className="border-b border-border bg-card backdrop-blur-md">
+    <div className="border-b bg-background">
       <div className="flex items-center justify-between gap-4 p-4">
         {/* Left Side - Patient Selection */}
         <div className="flex items-center gap-3 flex-1">

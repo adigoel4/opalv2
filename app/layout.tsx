@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { Montserrat, Merriweather, Source_Code_Pro } from "next/font/google";
+import { Poppins, Libre_Baskerville, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/layout/sidebar";
 
-const montserrat = Montserrat({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-poppins",
 });
 
-const merriweather = Merriweather({
+const libreBaskerville = Libre_Baskerville({
   subsets: ["latin"],
-  weight: ["300", "400", "700", "900"],
-  variable: "--font-merriweather",
+  weight: ["400", "700"],
+  variable: "--font-libre-baskerville",
 });
 
-const sourceCodePro = Source_Code_Pro({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-source-code-pro",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-ibm-plex-mono",
 });
 
 export const metadata: Metadata = {
@@ -32,26 +34,22 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${montserrat.variable} ${merriweather.variable} ${sourceCodePro.variable} font-sans antialiased bg-muted`}
+        className={`${poppins.variable} ${libreBaskerville.variable} ${ibmPlexMono.variable} font-sans antialiased bg-background`}
       >
-        {/* Dark border frame around entire app */}
-        <div className="h-screen bg-muted p-3">
-          <div className="h-full overflow-hidden">
-            <div className="flex h-full overflow-hidden relative">
-              {/* Background Sidebar Layer */}
-              <div className="absolute inset-0 z-0">
-                <Sidebar />
+        {/* Flat Gmail-style Layout */}
+        <div className="h-screen flex">
+          {/* Sidebar */}
+          <div className="w-80 border-r bg-background">
+            <Sidebar />
+          </div>
+          
+          {/* Main Content */}
+          <div className="flex-1 bg-background">
+            <main className="h-full overflow-auto">
+              <div className="h-full">
+                {children}
               </div>
-              
-              {/* Elevated Main Content */}
-              <div className="flex-1 relative z-10 ml-80">
-                <main className="h-full bg-card backdrop-blur-md rounded-l-2xl rounded-t-2xl rounded-br-2xl border shadow-xl overflow-auto">
-                  <div className="h-full">
-                    {children}
-                  </div>
-                </main>
-              </div>
-            </div>
+            </main>
           </div>
         </div>
       </body>
